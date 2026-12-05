@@ -82,105 +82,114 @@ button:
 # MANUAL SWITCH #
 
 binary_sensor:
-  # D3 અને GND ને 5 સેકન્ડ શોર્ટ કરવાથી Factory Reset થશે
-- platform: gpio
-  name: "Hardware Reset D3"
-  internal: true
-  pin:
-    number: D3
-    inverted: true
-    mode:
-      input: true
-      pullup: true
-  filters:
-    - delayed_on: 5s
-  on_press:
-    then:
-      - button.press: my_factory_reset
 
-- platform: gpio
-  name: SWITCH1
-  pin:
-    number: D7
-    inverted: true
-    mode:
-      input: true
-      pullup: true
-  filters:
-  - delayed_on: 100ms
-  - delayed_off: 100ms
-  on_press:
-    then:
-    - switch.turn_on: RELAY1
-  on_release:
-    then:
-    - switch.turn_off: RELAY1
+  - platform: gpio
+    name: SWITCH1
+    pin:
+      number: D6
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on: 100ms 
+      - delayed_off: 100ms          
 
-- platform: gpio
-  name: SWITCH2
-  pin:
-    number: D6
-    inverted: true
-    mode:
-      input: true
-      pullup: true
-  filters:
-  - delayed_on: 100ms
-  - delayed_off: 100ms
-  on_press:
-    then:
-    - switch.turn_on: RELAY2
-  on_release:
-    then:
-    - switch.turn_off: RELAY2
-
-- platform: gpio
-  name: SWITCH3
-  pin:
-    number: RX
-    inverted: true
-    mode:
-      input: true
-      pullup: true
-  filters:
-  - delayed_on: 100ms
-  - delayed_off: 100ms
-  on_press:
-    then:
-    - switch.turn_on: RELAY3
-  on_release:
-    then:
-    - switch.turn_off: RELAY3
-
-# RELAY OUTPUT #
-switch:
-- platform: gpio
-  name: RELAY1
-  id: RELAY1
-  pin: D5
-  restore_mode: RESTORE_DEFAULT_OFF
-  on_turn_on:
-  - globals.set:
-      id: reset_counter
-      value: !lambda 'return id(reset_counter) + 1;'
-  - script.execute: reset_timer
-  - if:
-      condition:
-        lambda: return id(reset_counter) >= 7;
+    on_press:
       then:
-      - button.press: my_factory_reset
+      - switch.turn_on: RELAY1
+    on_release:
+      then:  
+      - switch.turn_off: RELAY1
+#------------------------------------------------
+  - platform: gpio
+    name: SWITCH2
+    pin:
+      number: D5
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on: 100ms 
+      - delayed_off: 100ms          
 
-- platform: gpio
-  name: RELAY2
-  id: RELAY2
-  pin: D2
-  restore_mode: RESTORE_DEFAULT_OFF
+    on_press:
+      then:
+      - switch.turn_on: RELAY2
+    on_release:
+      then:  
+      - switch.turn_off: RELAY2
 
-- platform: gpio
-  name: RELAY3
-  id: RELAY3
-  pin: D1
-  restore_mode: RESTORE_DEFAULT_OFF
+#------------------------------------------------
 
-- platform: restart
-  name: Restart
+  - platform: gpio
+    name: SWITCH3
+    pin:
+      number: D1
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on: 100ms 
+      - delayed_off: 100ms        
+    
+    on_press:
+      then:
+      - switch.turn_on: RELAY3
+    on_release:
+      then:
+      - switch.turn_off: RELAY3
+
+#-------------------------------------------------
+  - platform: gpio
+    name: SWITCH4
+    pin:
+      number: D2
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on: 100ms 
+      - delayed_off: 100ms        
+    
+    on_press:
+      then:
+      - switch.turn_on: RELAY4
+    on_release:
+      then:
+      - switch.turn_off: RELAY4
+
+#-------------------------------------------------
+# RELAY OUTPUT #
+
+switch:
+  - platform: gpio  
+    name: RELAY1
+    id: RELAY1
+    pin: D3
+    restore_mode: RESTORE_DEFAULT_OFF       
+    #inverted: true
+  #---------------------------------------------    
+  - platform: gpio  
+    name: RELAY2
+    id: RELAY2
+    pin: D4
+    restore_mode: RESTORE_DEFAULT_OFF       
+    #inverted: true
+  #---------------------------------------------   
+  - platform: gpio  
+    name: RELAY3
+    id: RELAY3
+    pin: D0
+    restore_mode: RESTORE_DEFAULT_OFF
+    #inverted: true 
+ #---------------------------------------------   
+  - platform: gpio  
+    name: RELAY4
+    id: RELAY4
+    pin: D7
+    restore_mode: RESTORE_DEFAULT_OFF
+    #inverted: true   
