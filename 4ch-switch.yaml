@@ -173,16 +173,16 @@ switch:
     restore_mode: RESTORE_DEFAULT_OFF       
     #inverted: true
 
-  on_turn_on:
-  - globals.set:
-      id: reset_counter
-      value: !lambda 'return id(reset_counter) + 1;'
-  - script.execute: reset_timer
-  - if:
-      condition:
-        lambda: return id(reset_counter) >= 7;
-      then:
-      - button.press: my_factory_reset
+    on_turn_on:
+    - globals.set:
+        id: reset_counter
+        value: !lambda 'return id(reset_counter) + 1;'
+    - script.execute: reset_timer
+    - if:
+        condition:
+          lambda: return id(reset_counter) >= 7;
+        then:
+        - button.press: my_factory_reset
   #---------------------------------------------    
   - platform: gpio  
     name: RELAY2
